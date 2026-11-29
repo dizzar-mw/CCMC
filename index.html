@@ -121,7 +121,6 @@
       color: #ffab91;
     }
 
-    /* Official School Report Card in Cream White & Maroon */
     .report-card {
       display: none;
       width: 100%;
@@ -398,8 +397,7 @@
   </article>
 
   <script>
-    // STEP: Replace the text inside the quotes below with your Google Apps Script Web App URL
-    const API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzDpo6OD2mm44G_JHNmPJ9PsWHBX7-KqOPZFOpFw7tQ58J37VzpFlnMzLxrB9VAOdfQZw/exec";
 
     const SUBJECT_CONFIG = [
       { key: "English", label: "English", max: 100 },
@@ -432,12 +430,6 @@
         return;
       }
 
-      if (API_URL === "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
-        statusMsg.style.color = "#ffab91";
-        statusMsg.textContent = "Setup incomplete: Please paste your Google Apps Script Web App URL into index.html first.";
-        return;
-      }
-
       statusMsg.style.color = "#a5d6a7";
       statusMsg.textContent = "Fetching candidate results...";
       reportCard.style.display = "none";
@@ -456,7 +448,7 @@
         statusMsg.textContent = "";
       } catch (err) {
         statusMsg.style.color = "#ffab91";
-        statusMsg.textContent = "Unable to connect to Google Sheets. Check your Web App URL and ensure access is set to 'Anyone'.";
+        statusMsg.textContent = "Unable to connect to Google Sheets. Ensure your Web App access is set to 'Anyone'.";
       }
     }
 
@@ -470,7 +462,6 @@
       let computedTotal = 0;
 
       SUBJECT_CONFIG.forEach(sub => {
-        // Case-insensitive lookup for headers in case capitalization changes
         const matchedKey = Object.keys(student).find(
           k => k.trim().toLowerCase() === sub.key.toLowerCase()
         );
