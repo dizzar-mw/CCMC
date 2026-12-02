@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCMC PVT PRIMARY SCHOOL | Grade 4 End of Term 1 Results</title>
+  <style>
+    :root {
+      --apple-green: #4caf50;
+      --apple-green-bright: #66bb6a;
+      --apple-green-dark: #2e7d32;
+      --dark-bg: #0f1411;
+      --dark-panel: #18201b;
+      --dark-input: #111713;
+      --maroon: #6b1d2f;
+      --maroon-deep: #43101c;
+      --maroon-hover: #86253b;
+      --cream: #faf7f0;
+      --cream-alt: #f2ede2;
+      --border-cream: #dfd8c8;
+      --ink-dark: #1c201d;
+      --ink-muted: #5a574e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-banner {
+      width: 100%;
+      max-width: 860px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      border-bottom: 4px solid var(--apple-green);
+      border-radius: 14px 14px 0 0;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .school-emblem {
+      display: inline-block;
+      background-color: rgba(76, 175, 80, 0.16);
+      border: 1px solid var(--apple-green);
+      color: #c8e6c9;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .top-banner p {
+      color: #a5d6a7;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .lookup-box {
+      width: 100%;
+      max-width: 860px;
+      background-color: var(--dark-panel);
+      border: 1px solid #2a362e;
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .lookup-box label {
+      display: block;
+      font-size: 0.92rem;
+      color: #c8e6c9;
+      margin-bottom: 10px;
+    }
+
+    .lookup-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lookup-controls input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 2px solid #334439;
+      background-color: var(--dark-input);
+      color: var(--cream);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .lookup-controls input:focus {
+      border-color: var(--apple-green);
+    }
+
+    .btn-green {
+      background-color: var(--apple-green);
+      color: #0b140d;
+      font-weight: 700;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-green:hover {
+      background-color: var(--apple-green-bright);
+    }
+
+    .btn-clear {
+      background-color: transparent;
+      color: #a5d6a7;
+      border: 1px solid #35473c;
+      padding: 13px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .sample-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #9bb5a1;
+    }
+
+    .sample-chip {
+      background-color: #121814;
+      color: #c8e6c9;
+      border: 1px solid #334439;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      min-height: 20px;
+    }
+
+    .report-card {
+      display: none;
+      width: 100%;
+      max-width: 860px;
+      background-color: var(--cream);
+      color: var(--ink-dark);
+      border: 3px solid var(--maroon);
+      border-radius: 10px;
+      padding: 30px 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 3px double var(--maroon);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .report-header h2 {
+      color: var(--maroon);
+      font-size: 1.45rem;
+    }
+
+    .tag-green {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: var(--apple-green-dark);
+      color: var(--cream);
+      padding: 4px 11px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .report-meta-right {
+      text-align: right;
+    }
+
+    .report-meta-right strong {
+      color: var(--maroon);
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .report-meta-right small {
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+
+    .candidate-panel {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      background-color: var(--cream-alt);
+      border: 1px solid var(--border-cream);
+      border-left: 5px solid var(--apple-green-dark);
+      padding: 16px 18px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+    }
+
+    .portrait-frame {
+      width: 88px;
+      height: 88px;
+      border-radius: 10px;
+      border: 2px solid var(--maroon);
+      background-color: var(--cream);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--maroon);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .candidate-box {
+      flex: 1;
+      min-width: 240px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .candidate-box small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .candidate-box strong {
+      font-size: 1.04rem;
+      text-transform: capitalize;
+      color: var(--ink-dark);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    thead {
+      background-color: var(--maroon);
+      color: var(--cream);
+    }
+
+    th, td {
+      border: 1px solid var(--border-cream);
+      padding: 11px 13px;
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--cream-alt);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .bold {
+      font-weight: 700;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      min-width: 30px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: #e8f5e9;
+      color: var(--apple-green-dark);
+      border: 1px solid var(--apple-green);
+    }
+
+    .grade-fail {
+      background-color: #fdecea;
+      color: var(--maroon);
+      border-color: #e57373;
+    }
+
+    .totals-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      background-color: var(--dark-bg);
+      color: var(--cream);
+      padding: 16px 18px;
+      border-radius: 6px;
+      border-bottom: 4px solid var(--apple-green);
+      margin-bottom: 20px;
+    }
+
+    .totals-bar span {
+      display: block;
+      font-size: 0.76rem;
+      color: #a5d6a7;
+      text-transform: uppercase;
+    }
+
+    .totals-bar strong {
+      font-size: 1.18rem;
+    }
+
+    .comment-box {
+      background-color: #fffdf8;
+      border: 1px solid var(--border-cream);
+      border-left: 5px solid var(--maroon);
+      border-radius: 6px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+    }
+
+    .comment-box h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .comment-box p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink-dark);
+      font-style: italic;
+    }
+
+    .scale-note {
+      background-color: var(--cream-alt);
+      border: 1px solid var(--border-cream);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .scale-note strong {
+      color: var(--maroon);
+    }
+
+    .teacher-endorsement {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background-color: var(--cream-alt);
+      border: 1px solid var(--border-cream);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .teacher-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .teacher-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--apple-green-dark);
+      object-fit: cover;
+      background-color: var(--cream);
+    }
+
+    .teacher-info small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .teacher-info strong {
+      font-size: 1rem;
+      color: var(--maroon);
+    }
+
+    .sign-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .sign-col {
+      flex: 1;
+      border-top: 1px solid #757065;
+      padding-top: 6px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #4a4740;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-maroon {
+      background-color: var(--maroon);
+      color: var(--cream);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-maroon:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: #7d9683;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .report-meta-right {
+        text-align: left;
+      }
+      .report-card {
+        padding: 22px 16px;
+      }
+      .sign-row {
+        flex-direction: column;
+        gap: 28px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .top-banner, .lookup-box, .actions, footer {
+        display: none !important;
+      }
+      .report-card {
+        display: block !important;
+        box-shadow: none;
+        max-width: 100%;
+        border: 2px solid var(--maroon);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-banner">
+    <div class="school-emblem">Official Parent &amp; Candidate Portal</div>
+    <h1>CCMC PVT PRIMARY SCHOOL</h1>
+    <p>STD 4 / Grade 4 End of Term 1 Results &bull; Class Teacher: Mr Charles Msiska</p>
+  </header>
+
+  <section class="lookup-box">
+    <label for="searchInput">Enter Candidate Name, Sumame, or Student ID</label>
+    <div class="lookup-controls">
+      <input type="text" id="searchInput" placeholder="e.g. Asiya Bakali or 1" autocomplete="off" />
+      <button class="btn-green" id="searchBtn" onclick="loadResult()">Check Results</button>
+      <button class="btn-clear" onclick="clearSearch()">Clear</button>
+    </div>
+    <div class="sample-row">
+      <span>Quick test:</span>
+      <button type="button" class="sample-chip" onclick="useSample('asiya bakali')">Asiya Bakali</button>
+      <button type="button" class="sample-chip" onclick="useSample('John petulo')">John Petulo</button>
+    </div>
+    <div id="statusMsg" class="msg"></div>
+  </section>
+
+  <article id="reportCard" class="report-card">
+    <div class="report-header">
+      <div>
+        <h2>CCMC PVT PRIMARY SCHOOL</h2>
+        <span class="tag-green">GRADE 4 (STD 4) &bull; END OF TERM 1 OFFICIAL REPORT</span>
+      </div>
+      <div class="report-meta-right">
+        <strong>End of Term 1 Result Slip</strong>
+        <small id="reportDate">Issued: —</small><br />
+        <small>Standard 4 &bull; Term 1 Examination</small>
+      </div>
+    </div>
+
+    <div class="candidate-panel">
+      <div class="portrait-frame" id="studentPortraitBox"></div>
+      <div class="candidate-box">
+        <div>
+          <small>Student ID</small>
+          <strong id="outId">—</strong>
+        </div>
+        <div>
+          <small>Student Name</small>
+          <strong id="outName">—</strong>
+        </div>
+        <div>
+          <small>Sumame</small>
+          <strong id="outSumame">—</strong>
+        </div>
+        <div>
+          <small>Class / Term</small>
+          <strong>Grade 4 &bull; Term 1</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th class="center">Max Marks</th>
+            <th class="center">Score</th>
+            <th class="center">Percentage</th>
+            <th class="center">Grade</th>
+            <th>Remark</th>
+          </tr>
+        </thead>
+        <tbody id="rowsContainer"></tbody>
+      </table>
+    </div>
+
+    <div class="totals-bar">
+      <div>
+        <span>Total Obtained</span>
+        <strong id="outTotal">—</strong>
+      </div>
+      <div>
+        <span>Max Recorded</span>
+        <strong id="outMax">—</strong>
+      </div>
+      <div>
+        <span>Overall Average</span>
+        <strong id="outAvg">—</strong>
+      </div>
+      <div>
+        <span>Term 1 Status</span>
+        <strong id="outStatus">—</strong>
+      </div>
+    </div>
+
+    <div class="comment-box">
+      <h4>End of Term 1 Class Teacher's Performance Comment</h4>
+      <p id="outComment">—</p>
+    </div>
+
+    <div class="scale-note">
+      <strong>Grading Key (Percentage per Subject):</strong>
+      A = 80%–100% (Distinction) &bull;
+      B = 70%–79% (Very Good) &bull;
+      C = 60%–69% (Good) &bull;
+      D = 50%–59% (Pass) &bull;
+      F = Below 50% (Needs Support)
+    </div>
+
+    <div class="teacher-endorsement">
+      <div class="teacher-profile">
+        <img
+          src="photos/teacher.png"
+          alt="Mr Charles Msiska"
+          class="teacher-avatar"
+          onerror="this.style.display='none'"
+        />
+        <div class="teacher-info">
+          <small>Grade 4 Class Teacher</small>
+          <strong>Mr Charles Msiska</strong>
+        </div>
+      </div>
+      <div class="teacher-info">
+        <small>Academic Term</small>
+        <strong>End of Term 1 &bull; CCMC PVT Primary School</strong>
+      </div>
+    </div>
+
+    <div class="sign-row">
+      <div class="sign-col">Mr Charles Msiska (Grade 4 Class Teacher)</div>
+      <div class="sign-col">Headteacher Signature &amp; Official Stamp</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-maroon" onclick="window.print()">Print / Save Official Report (PDF)</button>
+    </div>
+  </article>
+
+  <footer>
+    CCMC PVT Primary School &bull; Grade 4 Class Teacher: Mr Charles Msiska
+  </footer>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwnCh8BddNObwJ_fwmoE1b9a9GOJLvqAT48cxnzHA1Xr4UtJ1Gn9svXSPvfizcbH8J5SQ/exec";
+
+    const SUBJECT_CONFIG = [
+      { key: "English", label: "English", max: 100 },
+      { key: "math", label: "Mathematics", max: 100 },
+      { key: "primary science", label: "Primary Science", max: 100 },
+      { key: "chichewa", label: "Chichewa", max: 100 },
+      { key: "social", label: "Social Studies", max: 50 },
+      { key: "bible knowledge", label: "Bible Knowledge", max: 50 },
+      { key: "life skills", label: "Life Skills", max: 50 },
+      { key: "expressive arts", label: "Expressive Arts", max: 50 }
+    ];
+
+    function getGradeDetails(score, max) {
+      const pct = (Number(score) / max) * 100;
+      if (pct >= 80) return { grade: "A", remark: "Distinction", fail: false };
+      if (pct >= 70) return { grade: "B", remark: "Very Good", fail: false };
+      if (pct >= 60) return { grade: "C", remark: "Good", fail: false };
+      if (pct >= 50) return { grade: "D", remark: "Pass", fail: false };
+      return { grade: "F", remark: "Needs Support", fail: true };
+    }
+
+    function generateTeacherComment(pct, firstName, bestSubject, weakestSubject, totalSubjectsCount) {
+      const name = firstName ? firstName.charAt(0).toUpperCase() + firstName.slice(1) : "The candidate";
+      if (totalSubjectsCount === 0) {
+        return `End of Term 1 marks for ${name} are currently being compiled. Please check back once all subject scores are recorded.`;
+      }
+      if (pct >= 80) {
+        return `Outstanding End of Term 1 performance by ${name}! Shows strong mastery across Grade 4 subjects${bestSubject ? `, especially in ${bestSubject}` : ""}. Keep up this dedication and discipline in Term 2.`;
+      }
+      if (pct >= 70) {
+        return `Very good End of Term 1 work from ${name}. Demonstrates solid understanding${bestSubject ? `, with notable strength in ${bestSubject}` : ""}. Continued revision will push results into the distinction bracket next term.`;
+      }
+      if (pct >= 60) {
+        return `A commendable End of Term 1 effort by ${name}. Steady progress in Grade 4${weakestSubject && weakestSubject !== bestSubject ? `; extra practice in ${weakestSubject} will help boost overall confidence in Term 2` : ". Keep working consistently"}.`;
+      }
+      if (pct >= 50) {
+        return `${name} has achieved a satisfactory End of Term 1 pass. Greater focus during lessons and regular homework practice${weakestSubject ? `, particularly in ${weakestSubject},` : ""} will strengthen performance in Term 2.`;
+      }
+      return `${name} found the End of Term 1 assessments challenging and needs closer academic support${weakestSubject ? `, especially in ${weakestSubject}` : ""}. Parents and teachers should work together on daily reading and revision ahead of Term 2.`;
+    }
+
+    function findField(obj, targetNames) {
+      const loweredTargets = targetNames.map(t => t.toLowerCase());
+      const foundKey = Object.keys(obj).find(k => loweredTargets.includes(k.trim().toLowerCase()));
+      return foundKey ? obj[foundKey] : "";
+    }
+
+    function renderStudentPortrait(studentId, firstName, sumame) {
+      const box = document.getElementById("studentPortraitBox");
+      const cleanId = String(studentId || "").trim();
+      const initials = ((firstName || "?")[0] + (sumame || "")[0]).toUpperCase();
+
+      if (!cleanId) {
+        box.innerHTML = `<div class="portrait-fallback">${initials}</div>`;
+        return;
+      }
+
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = `photos/${encodeURIComponent(cleanId)}.png`;
+      img.alt = `${firstName} ${sumame}`.trim() || `Student ${cleanId}`;
+      img.onerror = function() {
+        box.innerHTML = `<div class="portrait-fallback">${initials}</div>`;
+      };
+      box.appendChild(img);
+    }
+
+    function useSample(val) {
+      document.getElementById("searchInput").value = val;
+      loadResult();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("statusMsg").textContent = "";
+      document.getElementById("reportCard").style.display = "none";
+      document.getElementById("searchInput").focus();
+    }
+
+    async function loadResult() {
+      const query = document.getElementById("searchInput").value.trim();
+      const statusMsg = document.getElementById("statusMsg");
+      const reportCard = document.getElementById("reportCard");
+      const searchBtn = document.getElementById("searchBtn");
+
+      if (!query) {
+        statusMsg.style.color = "#ffab91";
+        statusMsg.textContent = "Please enter a student name, sumame, or ID.";
+        return;
+      }
+
+      statusMsg.style.color = "#a5d6a7";
+      statusMsg.textContent = "Fetching End of Term 1 results...";
+      reportCard.style.display = "none";
+      searchBtn.disabled = true;
+      searchBtn.textContent = "Checking...";
+
+      try {
+        const res = await fetch(`${API_URL}?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+
+        if (data.status !== "success") {
+          statusMsg.style.color = "#ffab91";
+          statusMsg.textContent = data.message || "Student record not found.";
+          return;
+        }
+
+        renderCard(data.student);
+        statusMsg.textContent = "";
+      } catch (err) {
+        statusMsg.style.color = "#ffab91";
+        statusMsg.textContent = "Unable to connect to Google Sheets. Check your internet connection or verify Web App access is set to 'Anyone'.";
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.textContent = "Check Results";
+      }
+    }
+
+    function renderCard(student) {
+      const studentId = findField(student, ["students id", "student id", "studentid"]);
+      const firstName = findField(student, ["student name"]);
+      const sumame = findField(student, ["sumame", "surname"]);
+
+      document.getElementById("outId").textContent = studentId || "—";
+      document.getElementById("outName").textContent = firstName || "—";
+      document.getElementById("outSumame").textContent = sumame || "—";
+
+      renderStudentPortrait(studentId, firstName, sumame);
+
+      const today = new Date().toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+      document.getElementById("reportDate").textContent = `Issued: ${today}`;
+
+      const tbody = document.getElementById("rowsContainer");
+      tbody.innerHTML = "";
+
+      let sumEntered = 0;
+      let maxEntered = 0;
+      let recordedCount = 0;
+      let bestSubject = "";
+      let bestPct = -1;
+      let weakestSubject = "";
+      let weakestPct = 101;
+
+      SUBJECT_CONFIG.forEach(sub => {
+        const rawVal = findField(student, [sub.key]);
+        const hasScore = rawVal !== "" && rawVal !== null && rawVal !== undefined;
+        const val = hasScore ? Number(rawVal) : 0;
+
+        if (hasScore) {
+          sumEntered += val;
+          maxEntered += sub.max;
+          recordedCount++;
+
+          const pctVal = (val / sub.max) * 100;
+          if (pctVal > bestPct) {
+            bestPct = pctVal;
+            bestSubject = sub.label;
+          }
+          if (pctVal < weakestPct) {
+            weakestPct = pctVal;
+            weakestSubject = sub.label;
+          }
+        }
+
+        const subjectPct = ((val / sub.max) * 100).toFixed(0);
+        const info = getGradeDetails(val, sub.max);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${sub.label}</td>
+          <td class="center">${sub.max}</td>
+          <td class="center bold">${hasScore ? val : "—"}</td>
+          <td class="center">${hasScore ? subjectPct + "%" : "—"}</td>
+          <td class="center">${hasScore ? `<span class="grade-badge ${info.fail ? "grade-fail" : ""}">${info.grade}</span>` : "—"}</td>
+          <td>${hasScore ? info.remark : "Not recorded yet"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const sheetTotalRaw = findField(student, ["total"]);
+      const finalTotal = (sheetTotalRaw !== "" && sheetTotalRaw !== null && sheetTotalRaw !== undefined)
+        ? Number(sheetTotalRaw)
+        : sumEntered;
+
+      const denominator = maxEntered > 0 ? maxEntered : 600;
+      const pctNum = (finalTotal / denominator) * 100;
+      const pct = pctNum.toFixed(1);
+
+      document.getElementById("outTotal").textContent = finalTotal;
+      document.getElementById("outMax").textContent = denominator;
+      document.getElementById("outAvg").textContent = `${pct}%`;
+      document.getElementById("outStatus").textContent = pctNum >= 50 ? "PASSED" : "NEEDS IMPROVEMENT";
+
+      const customComment = findField(student, ["comment", "remark", "remarks", "teacher comment"]);
+      document.getElementById("outComment").textContent = customComment
+        ? customComment
+        : generateTeacherComment(pctNum, firstName, bestSubject, weakestSubject, recordedCount);
+
+      document.getElementById("reportCard").style.display = "block";
+    }
+
+    document.getElementById("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") loadResult();
+    });
+  </script>
+</body>
+</html>
