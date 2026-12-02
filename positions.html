@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCMC PVT PRIMARY SCHOOL | Grade 4 Class Positions</title>
+  <style>
+    :root {
+      --apple-green: #4caf50;
+      --apple-green-bright: #66bb6a;
+      --apple-green-dark: #2e7d32;
+      --dark-bg: #0f1411;
+      --dark-panel: #18201b;
+      --maroon: #6b1d2f;
+      --maroon-deep: #43101c;
+      --maroon-hover: #86253b;
+      --cream: #faf7f0;
+      --cream-alt: #f2ede2;
+      --border-cream: #dfd8c8;
+      --ink-dark: #1c201d;
+      --ink-muted: #5a574e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-banner {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-deep));
+      border-bottom: 4px solid var(--apple-green);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.55rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .top-banner p {
+      color: #a5d6a7;
+      margin-top: 6px;
+      font-size: 0.94rem;
+    }
+
+    .nav-bar {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-link {
+      background-color: var(--dark-panel);
+      color: #c8e6c9;
+      border: 1px solid #334439;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-link:hover {
+      border-color: var(--apple-green);
+      color: var(--cream);
+    }
+
+    .btn-green {
+      background-color: var(--apple-green);
+      color: #0b140d;
+      font-weight: 700;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-green:hover {
+      background-color: var(--apple-green-bright);
+    }
+
+    .status-box {
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+      padding: 14px;
+      color: #a5d6a7;
+      font-size: 0.95rem;
+    }
+
+    /* Highest & Lowest Spotlight Cards */
+    .spotlight-grid {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .spot-card {
+      background-color: var(--cream);
+      color: var(--ink-dark);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .spot-highest {
+      border: 3px solid var(--apple-green);
+    }
+
+    .spot-lowest {
+      border: 3px solid var(--maroon);
+    }
+
+    .spot-photo {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid var(--apple-green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--maroon);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .spot-lowest .spot-photo {
+      border-color: var(--maroon);
+    }
+
+    .spot-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background-color: var(--apple-green-dark);
+      color: var(--cream);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .badge-low {
+      display: inline-block;
+      background-color: var(--maroon);
+      color: var(--cream);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .spot-info h3 {
+      font-size: 1.15rem;
+      text-transform: capitalize;
+      color: var(--ink-dark);
+    }
+
+    .spot-info p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .spot-info strong {
+      color: var(--ink-dark);
+    }
+
+    /* Full Class Position Sheet */
+    .ranking-sheet {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--cream);
+      color: var(--ink-dark);
+      border: 3px solid var(--maroon);
+      border-radius: 10px;
+      padding: 26px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 3px double var(--maroon);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sheet-head h2 {
+      color: var(--maroon);
+      font-size: 1.35rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    thead {
+      background-color: var(--maroon);
+      color: var(--cream);
+    }
+
+    th, td {
+      border: 1px solid var(--border-cream);
+      padding: 11px 12px;
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--cream-alt);
+    }
+
+    tbody tr.row-first {
+      background-color: #e8f5e9;
+      font-weight: 700;
+    }
+
+    tbody tr.row-last {
+      background-color: #fdecea;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .pos-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background-color: var(--cream-alt);
+      border: 1px solid var(--border-cream);
+    }
+
+    .pos-1 {
+      background-color: var(--apple-green-dark);
+      color: var(--cream);
+      border-color: var(--apple-green-dark);
+    }
+
+    .pos-last {
+      background-color: var(--maroon);
+      color: var(--cream);
+      border-color: var(--maroon);
+    }
+
+    .student-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: capitalize;
+    }
+
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--maroon);
+      background-color: var(--maroon);
+      color: var(--cream);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-maroon {
+      background-color: var(--maroon);
+      color: var(--cream);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-maroon:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .top-banner, .nav-bar, .btn-maroon, .status-box {
+        display: none !important;
+      }
+      .spotlight-grid {
+        display: grid !important;
+      }
+      .ranking-sheet {
+        display: block !important;
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-banner">
+    <h1>CCMC PVT PRIMARY SCHOOL</h1>
+    <p>Grade 4 (STD 4) &bull; End of Term 1 Class Positions &amp; Performance Summary &bull; Mr Charles Msiska</p>
+  </header>
+
+  <div class="nav-bar">
+    <a href="index.html" class="btn-link">&larr; Back to Individual Report Cards</a>
+    <button class="btn-green" onclick="loadClassPositions()">Refresh Rankings</button>
+  </div>
+
+  <div id="statusBox" class="status-box">Loading Grade 4 class positions...</div>
+
+  <section id="spotlightGrid" class="spotlight-grid">
+    <div class="spot-card spot-highest">
+      <div class="spot-photo" id="highPhoto">—</div>
+      <div class="spot-info">
+        <span class="badge-top">Highest Performance (1st Position)</span>
+        <h3 id="highName">—</h3>
+        <p id="highScore">Total: —</p>
+      </div>
+    </div>
+
+    <div class="spot-card spot-lowest">
+      <div class="spot-photo" id="lowPhoto">—</div>
+      <div class="spot-info">
+        <span class="badge-low" id="lowBadge">Lowest Performance</span>
+        <h3 id="lowName">—</h3>
+        <p id="lowScore">Total: —</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rankingSheet" class="ranking-sheet">
+    <div class="sheet-head">
+      <div>
+        <h2>GRADE 4 END OF TERM 1 POSITION LIST</h2>
+        <small>CCMC PVT Primary School &bull; Class Teacher: Mr Charles Msiska</small>
+      </div>
+      <div>
+        <strong id="classCount">Total Candidates: 0</strong>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="center">Position</th>
+            <th>ID</th>
+            <th>Candidate Full Name</th>
+            <th class="center">Total Marks</th>
+            <th class="center">Average (%)</th>
+            <th>Standing</th>
+          </tr>
+        </thead>
+        <tbody id="positionsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sheet-footer">
+      <span>Prepared by: <strong>Mr Charles Msiska</strong> (Grade 4 Class Teacher)</span>
+      <button class="btn-maroon" onclick="window.print()">Print Class Position List</button>
+    </div>
+  </section>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwnCh8BddNObwJ_fwmoE1b9a9GOJLvqAT48cxnzHA1Xr4UtJ1Gn9svXSPvfizcbH8J5SQ/exec";
+
+    const SUBJECT_CONFIG = [
+      { key: "English", max: 100 },
+      { key: "math", max: 100 },
+      { key: "primary science", max: 100 },
+      { key: "chichewa", max: 100 },
+      { key: "social", max: 50 },
+      { key: "bible knowledge", max: 50 },
+      { key: "life skills", max: 50 },
+      { key: "expressive arts", max: 50 }
+    ];
+
+    function findField(obj, targetNames) {
+      const loweredTargets = targetNames.map(t => t.toLowerCase());
+      const foundKey = Object.keys(obj).find(k => loweredTargets.includes(k.trim().toLowerCase()));
+      return foundKey ? obj[foundKey] : "";
+    }
+
+    function ordinal(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function setAvatar(container, studentId, fullName) {
+      const cleanId = String(studentId || "").trim();
+      const parts = fullName.trim().split(/\s+/);
+      const initials = ((parts[0] || "?")[0] + (parts[1] || "")[0]).toUpperCase();
+
+      if (!cleanId) {
+        container.textContent = initials;
+        return;
+      }
+
+      container.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = `photos/${encodeURIComponent(cleanId)}.png`;
+      img.alt = fullName;
+      img.onerror = function() {
+        container.textContent = initials;
+      };
+      container.appendChild(img);
+    }
+
+    async function loadClassPositions() {
+      const statusBox = document.getElementById("statusBox");
+      const spotlightGrid = document.getElementById("spotlightGrid");
+      const rankingSheet = document.getElementById("rankingSheet");
+
+      statusBox.style.display = "block";
+      statusBox.style.color = "#a5d6a7";
+      statusBox.textContent = "Calculating Grade 4 class positions...";
+      spotlightGrid.style.display = "none";
+      rankingSheet.style.display = "none";
+
+      try {
+        const res = await fetch(`${API_URL}?action=all`);
+        const data = await res.json();
+
+        if (data.status !== "success" || !Array.isArray(data.students) || data.students.length === 0) {
+          statusBox.style.color = "#ffab91";
+          statusBox.textContent = data.message || "No student records found. Make sure Code.gs is updated and redeployed as a New Version.";
+          return;
+        }
+
+        const processed = data.students.map(st => {
+          const id = findField(st, ["students id", "student id", "studentid"]);
+          const firstName = String(findField(st, ["student name"]) || "").trim();
+          const sumame = String(findField(st, ["sumame", "surname"]) || "").trim();
+          const fullName = `${firstName} ${sumame}`.trim();
+
+          let sumEntered = 0;
+          let maxEntered = 0;
+
+          SUBJECT_CONFIG.forEach(sub => {
+            const rawVal = findField(st, [sub.key]);
+            if (rawVal !== "" && rawVal !== null && rawVal !== undefined && !isNaN(Number(rawVal))) {
+              sumEntered += Number(rawVal);
+              maxEntered += sub.max;
+            }
+          });
+
+          const totalRaw = findField(st, ["total"]);
+          const total = (totalRaw !== "" && totalRaw !== null && totalRaw !== undefined && !isNaN(Number(totalRaw)))
+            ? Number(totalRaw)
+            : sumEntered;
+
+          const denom = maxEntered > 0 ? maxEntered : 600;
+          const pct = (total / denom) * 100;
+
+          return { id, fullName, total, denom, pct };
+        });
+
+        // Sort highest score first
+        processed.sort((a, b) => b.total - a.total || b.pct - a.pct);
+
+        // Assign standard competition ranks (ties share the same position)
+        let currentRank = 1;
+        processed.forEach((item, index) => {
+          if (index > 0 && item.total < processed[index - 1].total) {
+            currentRank = index + 1;
+          }
+          item.rank = currentRank;
+        });
+
+        const highest = processed[0];
+        const lowest = processed[processed.length - 1];
+
+        // Fill Highest Card
+        document.getElementById("highName").textContent = highest.fullName || "—";
+        document.getElementById("highScore").innerHTML = `ID: <strong>${highest.id || "—"}</strong> &bull; Total: <strong>${highest.total} / ${highest.denom}</strong> (${highest.pct.toFixed(1)}%)`;
+        setAvatar(document.getElementById("highPhoto"), highest.id, highest.fullName);
+
+        // Fill Lowest Card
+        document.getElementById("lowBadge").textContent = `Lowest Performance (${ordinal(lowest.rank)} Position)`;
+        document.getElementById("lowName").textContent = lowest.fullName || "—";
+        document.getElementById("lowScore").innerHTML = `ID: <strong>${lowest.id || "—"}</strong> &bull; Total: <strong>${lowest.total} / ${lowest.denom}</strong> (${lowest.pct.toFixed(1)}%)`;
+        setAvatar(document.getElementById("lowPhoto"), lowest.id, lowest.fullName);
+
+        // Fill Full Position Table
+        const tbody = document.getElementById("positionsBody");
+        tbody.innerHTML = "";
+
+        processed.forEach((st, idx) => {
+          const isFirst = st.rank === 1;
+          const isLast = idx === processed.length - 1;
+          const tr = document.createElement("tr");
+          if (isFirst) tr.className = "row-first";
+          else if (isLast) tr.className = "row-last";
+
+          const pillClass = isFirst ? "pos-pill pos-1" : (isLast ? "pos-pill pos-last" : "pos-pill");
+          const standing = isFirst ? "Highest Performer" : (isLast ? "Lowest Performer" : (st.pct >= 50 ? "Pass" : "Needs Support"));
+          const initials = st.fullName.split(/\s+/).map(p => p[0] || "").join("").slice(0, 2).toUpperCase();
+
+          tr.innerHTML = `
+            <td class="center"><span class="${pillClass}">${ordinal(st.rank)}</span></td>
+            <td>${st.id || "—"}</td>
+            <td>
+              <div class="student-cell">
+                <img class="mini-avatar" src="photos/${encodeURIComponent(st.id)}.png" alt="" onerror="this.outerHTML='<span class=\\'mini-avatar\\'>${initials}</span>'" />
+                <span>${st.fullName}</span>
+              </div>
+            </td>
+            <td class="center"><strong>${st.total}</strong> / ${st.denom}</td>
+            <td class="center">${st.pct.toFixed(1)}%</td>
+            <td>${standing}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("classCount").textContent = `Total Candidates: ${processed.length}`;
+        statusBox.style.display = "none";
+        spotlightGrid.style.display = "grid";
+        rankingSheet.style.display = "block";
+      } catch (err) {
+        statusBox.style.color = "#ffab91";
+        statusBox.textContent = "Error loading class rankings. Check your connection and verify Code.gs is deployed as a New Version.";
+      }
+    }
+
+    loadClassPositions();
+  </script>
+</body>
+</html>
