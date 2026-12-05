@@ -1,32 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-  <!-- Open Graph / WhatsApp / Facebook Preview -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://dizzar-mw.github.io/CCMC/" />
-<meta property="og:title" content="CCMC PVT PRIMARY SCHOOL | Grade 4 Results Portal" />
-<meta property="og:description" content="Check Grade 4 (STD 4) End of Term 1 candidate results and class positions." />
-<meta property="og:image" content="https://dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
-<link rel="image_src" href="https://Dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-
-<!-- Twitter / X Card Preview -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content="https://dizzar-mw.github.io/CCMC/" />
-<meta name="twitter:title" content="CCMC PVT PRIMARY SCHOOL | Grade 4 Results Portal" />
-<meta name="twitter:description" content="Check Grade 4 (STD 4) End of Term 1 candidate results and class positions." />
-<meta name="twitter:image" content="https://dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
-
- 
-    
-
-  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CCMC PVT PRIMARY SCHOOL | Grade 4 End of Term 1 Results</title>
+
+  <!-- Open Graph / WhatsApp / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dizzar-mw.github.io/CCMC/" />
+  <meta property="og:title" content="CCMC PVT PRIMARY SCHOOL | Grade 4 Results Portal" />
+  <meta property="og:description" content="Check Grade 4 (STD 4) End of Term 1 candidate results, class positions, and performance reports." />
+  <meta property="og:image" content="https://dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://dizzar-mw.github.io/CCMC/" />
+  <meta name="twitter:title" content="CCMC PVT PRIMARY SCHOOL | Grade 4 Results Portal" />
+  <meta name="twitter:description" content="Check Grade 4 (STD 4) End of Term 1 candidate results, class positions, and performance reports." />
+  <meta name="twitter:image" content="https://dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
+
   <style>
     :root {
       --apple-green: #4caf50;
@@ -170,11 +165,19 @@
     .sample-row {
       margin-top: 12px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 0.82rem;
       color: #9bb5a1;
+    }
+
+    .sample-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .sample-chip {
@@ -185,6 +188,16 @@
       border-radius: 14px;
       font-size: 0.8rem;
       cursor: pointer;
+    }
+
+    .positions-link {
+      color: var(--apple-green-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .positions-link:hover {
+      text-decoration: underline;
     }
 
     .msg {
@@ -297,7 +310,7 @@
       flex: 1;
       min-width: 240px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
     }
 
@@ -313,6 +326,11 @@
       font-size: 1.04rem;
       text-transform: capitalize;
       color: var(--ink-dark);
+    }
+
+    .position-highlight {
+      color: var(--maroon) !important;
+      text-transform: none !important;
     }
 
     .table-wrap {
@@ -375,7 +393,7 @@
 
     .totals-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 14px;
       background-color: var(--dark-bg);
       color: var(--cream);
@@ -387,13 +405,13 @@
 
     .totals-bar span {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #a5d6a7;
       text-transform: uppercase;
     }
 
     .totals-bar strong {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
     }
 
     .comment-box {
@@ -557,13 +575,20 @@
   </header>
 
   <section class="lookup-box">
-    <label for="searchInput">Enter Candidate Name, Sumame.</label>
+    <label for="searchInput">Enter Candidate Name, Sumame, or Student ID</label>
     <div class="lookup-controls">
-      <input type="text" id="searchInput" placeholder="student name..." autocomplete="off" />
+      <input type="text" id="searchInput" placeholder="e.g. Asiya Bakali or 1" autocomplete="off" />
       <button class="btn-green" id="searchBtn" onclick="loadResult()">Check Results</button>
       <button class="btn-clear" onclick="clearSearch()">Clear</button>
     </div>
-    
+    <div class="sample-row">
+      <div class="sample-group">
+        <span>Quick test:</span>
+        <button type="button" class="sample-chip" onclick="useSample('asiya bakali')">Asiya Bakali</button>
+        <button type="button" class="sample-chip" onclick="useSample('John petulo')">John Petulo</button>
+      </div>
+      <a href="positions.html" class="positions-link">View Full Class Position List &rarr;</a>
+    </div>
     <div id="statusMsg" class="msg"></div>
   </section>
 
@@ -576,7 +601,7 @@
       <div class="report-meta-right">
         <strong>End of Term 1 Result Slip</strong>
         <small id="reportDate">Issued: —</small><br />
-        <small>Standard 4 &bull; Term 1 Examination</small>
+        <small id="satExamCount">Candidates Examined: —</small>
       </div>
     </div>
 
@@ -596,8 +621,8 @@
           <strong id="outSumame">—</strong>
         </div>
         <div>
-          <small>Class / Term</small>
-          <strong>Grade 4 &bull; Term 1</strong>
+          <small>Class Position</small>
+          <strong id="outPositionTop" class="position-highlight">—</strong>
         </div>
       </div>
     </div>
@@ -620,16 +645,16 @@
 
     <div class="totals-bar">
       <div>
-        <span>Total Obtained</span>
+        <span>Total Marks</span>
         <strong id="outTotal">—</strong>
-      </div>
-      <div>
-        <span>Max Recorded</span>
-        <strong id="outMax">—</strong>
       </div>
       <div>
         <span>Overall Average</span>
         <strong id="outAvg">—</strong>
+      </div>
+      <div>
+        <span>Class Position</span>
+        <strong id="outPositionBar">—</strong>
       </div>
       <div>
         <span>Term 1 Status</span>
@@ -698,6 +723,12 @@
       { key: "expressive arts", label: "Expressive Arts", max: 50 }
     ];
 
+    function ordinal(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
     function getGradeDetails(score, max) {
       const pct = (Number(score) / max) * 100;
       if (pct >= 80) return { grade: "A", remark: "Distinction", fail: false };
@@ -707,24 +738,24 @@
       return { grade: "F", remark: "Needs Support", fail: true };
     }
 
-    function generateTeacherComment(pct, firstName, bestSubject, weakestSubject, totalSubjectsCount) {
+    function generateTeacherComment(pct, firstName, bestSubject, weakestSubject, totalSubjectsCount, positionText) {
       const name = firstName ? firstName.charAt(0).toUpperCase() + firstName.slice(1) : "The candidate";
       if (totalSubjectsCount === 0) {
         return `End of Term 1 marks for ${name} are currently being compiled. Please check back once all subject scores are recorded.`;
       }
       if (pct >= 80) {
-        return `Outstanding End of Term 1 performance by ${name}! Shows strong mastery across Grade 4 subjects${bestSubject ? `, especially in ${bestSubject}` : ""}. Keep up this dedication and discipline in Term 2.`;
+        return `Outstanding End of Term 1 performance by ${name} (${positionText})! Shows strong mastery across Grade 4 subjects${bestSubject ? `, especially in ${bestSubject}` : ""}. Keep up this dedication and discipline in Term 2.`;
       }
       if (pct >= 70) {
-        return `Very good End of Term 1 work from ${name}. Demonstrates solid understanding${bestSubject ? `, with notable strength in ${bestSubject}` : ""}. Continued revision will push results into the distinction bracket next term.`;
+        return `Very good End of Term 1 work from ${name} (${positionText}). Demonstrates solid understanding${bestSubject ? `, with notable strength in ${bestSubject}` : ""}. Continued revision will push results into the distinction bracket next term.`;
       }
       if (pct >= 60) {
-        return `A commendable End of Term 1 effort by ${name}. Steady progress in Grade 4${weakestSubject && weakestSubject !== bestSubject ? `; extra practice in ${weakestSubject} will help boost overall confidence in Term 2` : ". Keep working consistently"}.`;
+        return `A commendable End of Term 1 effort by ${name} (${positionText}). Steady progress in Grade 4${weakestSubject && weakestSubject !== bestSubject ? `; extra practice in ${weakestSubject} will help boost overall confidence in Term 2` : ". Keep working consistently"}.`;
       }
       if (pct >= 50) {
-        return `${name} has achieved a satisfactory End of Term 1 pass. Greater focus during lessons and regular homework practice${weakestSubject ? `, particularly in ${weakestSubject},` : ""} will strengthen performance in Term 2.`;
+        return `${name} (${positionText}) has achieved a satisfactory End of Term 1 pass. Greater focus during lessons and regular homework practice${weakestSubject ? `, particularly in ${weakestSubject},` : ""} will strengthen performance in Term 2.`;
       }
-      return `${name} found the End of Term 1 assessments challenging and needs closer academic support${weakestSubject ? `, especially in ${weakestSubject}` : ""}. Parents and teachers should work together on daily reading and revision ahead of Term 2.`;
+      return `${name} (${positionText}) found the End of Term 1 assessments challenging and needs closer academic support${weakestSubject ? `, especially in ${weakestSubject}` : ""}. Parents and teachers should work together on daily reading and revision ahead of Term 2.`;
     }
 
     function findField(obj, targetNames) {
@@ -878,15 +909,26 @@
       const pctNum = (finalTotal / denominator) * 100;
       const pct = pctNum.toFixed(1);
 
-      document.getElementById("outTotal").textContent = finalTotal;
-      document.getElementById("outMax").textContent = denominator;
+      const pos = student.position;
+      const totalWrote = student.totalCandidates;
+      const positionDisplay = (pos && totalWrote)
+        ? `${ordinal(pos)} out of ${totalWrote}`
+        : (totalWrote ? `Not ranked (${totalWrote} sat exams)` : "—");
+
+      document.getElementById("satExamCount").textContent = totalWrote
+        ? `Candidates Who Sat Exams: ${totalWrote}`
+        : "Standard 4 • Term 1";
+      document.getElementById("outPositionTop").textContent = positionDisplay;
+      document.getElementById("outPositionBar").textContent = positionDisplay;
+
+      document.getElementById("outTotal").textContent = `${finalTotal} / ${denominator}`;
       document.getElementById("outAvg").textContent = `${pct}%`;
       document.getElementById("outStatus").textContent = pctNum >= 50 ? "PASSED" : "NEEDS IMPROVEMENT";
 
       const customComment = findField(student, ["comment", "remark", "remarks", "teacher comment"]);
       document.getElementById("outComment").textContent = customComment
         ? customComment
-        : generateTeacherComment(pctNum, firstName, bestSubject, weakestSubject, recordedCount);
+        : generateTeacherComment(pctNum, firstName, bestSubject, weakestSubject, recordedCount, positionDisplay);
 
       document.getElementById("reportCard").style.display = "block";
     }
