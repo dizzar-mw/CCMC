@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CCMC PVT PRIMARY SCHOOL | Grade 4 Class Positions</title>
+
+  <!-- Open Graph / WhatsApp / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dizzar-mw.github.io/CCMC/positions.html" />
+  <meta property="og:title" content="CCMC PVT PRIMARY SCHOOL | Grade 4 Class Positions" />
+  <meta property="og:description" content="Grade 4 (STD 4) End of Term 1 class positions, highest and lowest performers." />
+  <meta property="og:image" content="https://dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CCMC PVT PRIMARY SCHOOL | Grade 4 Class Positions" />
+  <meta name="twitter:description" content="Grade 4 (STD 4) End of Term 1 class positions, highest and lowest performers." />
+  <meta name="twitter:image" content="https://dizzar-mw.github.io/CCMC/photos/ccmc-banner.png" />
+
   <style>
     :root {
       --apple-green: #4caf50;
@@ -111,9 +128,9 @@
       padding: 14px;
       color: #a5d6a7;
       font-size: 0.95rem;
+      word-break: break-word;
     }
 
-    /* Highest & Lowest Spotlight Cards */
     .spotlight-grid {
       display: none;
       width: 100%;
@@ -210,7 +227,6 @@
       color: var(--ink-dark);
     }
 
-    /* Full Class Position Sheet */
     .ranking-sheet {
       display: none;
       width: 100%;
@@ -442,7 +458,7 @@
   </section>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwnCh8BddNObwJ_fwmoE1b9a9GOJLvqAT48cxnzHA1Xr4UtJ1Gn9svXSPvfizcbH8J5SQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyxHy9l9JuluNz5Q-5DpKnVaJHDZxhtZp-1keJD9krfxqNEDyozSx6lP4Tegif7yVX5Sg/exec";
 
     const SUBJECT_CONFIG = [
       { key: "English", max: 100 },
@@ -499,12 +515,12 @@
       rankingSheet.style.display = "none";
 
       try {
-        const res = await fetch(`${API_URL}?action=all`);
+        const res = await fetch(`${API_URL}?action=all`, { redirect: "follow" });
         const data = await res.json();
 
         if (data.status !== "success" || !Array.isArray(data.students) || data.students.length === 0) {
           statusBox.style.color = "#ffab91";
-          statusBox.textContent = data.message || "No student records found. Make sure Code.gs is updated and redeployed as a New Version.";
+          statusBox.textContent = data.message || "No student records found. Make sure Code.gs is saved and deployed as a New Version.";
           return;
         }
 
@@ -536,10 +552,8 @@
           return { id, fullName, total, denom, pct };
         });
 
-        // Sort highest score first
         processed.sort((a, b) => b.total - a.total || b.pct - a.pct);
 
-        // Assign standard competition ranks (ties share the same position)
         let currentRank = 1;
         processed.forEach((item, index) => {
           if (index > 0 && item.total < processed[index - 1].total) {
@@ -551,18 +565,15 @@
         const highest = processed[0];
         const lowest = processed[processed.length - 1];
 
-        // Fill Highest Card
         document.getElementById("highName").textContent = highest.fullName || "—";
         document.getElementById("highScore").innerHTML = `ID: <strong>${highest.id || "—"}</strong> &bull; Total: <strong>${highest.total} / ${highest.denom}</strong> (${highest.pct.toFixed(1)}%)`;
         setAvatar(document.getElementById("highPhoto"), highest.id, highest.fullName);
 
-        // Fill Lowest Card
         document.getElementById("lowBadge").textContent = `Lowest Performance (${ordinal(lowest.rank)} Position)`;
         document.getElementById("lowName").textContent = lowest.fullName || "—";
         document.getElementById("lowScore").innerHTML = `ID: <strong>${lowest.id || "—"}</strong> &bull; Total: <strong>${lowest.total} / ${lowest.denom}</strong> (${lowest.pct.toFixed(1)}%)`;
         setAvatar(document.getElementById("lowPhoto"), lowest.id, lowest.fullName);
 
-        // Fill Full Position Table
         const tbody = document.getElementById("positionsBody");
         tbody.innerHTML = "";
 
@@ -599,7 +610,7 @@
         rankingSheet.style.display = "block";
       } catch (err) {
         statusBox.style.color = "#ffab91";
-        statusBox.textContent = "Error loading class rankings. Check your connection and verify Code.gs is deployed as a New Version.";
+        statusBox.textContent = `Error loading class rankings: ${err && err.message ? err.message : err}`;
       }
     }
 
